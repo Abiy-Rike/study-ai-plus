@@ -1,6 +1,9 @@
 // Only these exact origins may participate in authentication.
 export function trustedOrigin(headers: Headers): string {
-  const publicOrigin = process.env.AUTH_PUBLIC_ORIGIN || 'http://localhost:9002';
+  const rawPublicOrigin = process.env.AUTH_PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://localhost:9002';
+  const publicUrl = new URL(rawPublicOrigin);
+  if (publicUrl.pathname !== '/') throw new Error('Untrusted authentication host');
+  const publicOrigin = publicUrl.origin;
   const port = process.env.PORT || '9002';
   const localHosts = new Set(['localhost:9002', '127.0.0.1:9002', `localhost:${port}`, `127.0.0.1:${port}`]);
   const allowed = new Map([
@@ -8,13 +11,14 @@ export function trustedOrigin(headers: Headers): string {
     ['127.0.0.1:9002', 'http://127.0.0.1:9002'],
     [`localhost:${port}`, `http://localhost:${port}`],
     [`127.0.0.1:${port}`, `http://127.0.0.1:${port}`],
-    [new URL(publicOrigin).host, publicOrigin],
+    [publicUrl.host, publicOrigin],
   ]);
   const host = headers.get('host') || '';
   const forwarded = headers.get('x-forwarded-host');
-  // A reverse proxy or tunnel may preserve its public Host or forward through local loopback.
+  // A reverse proxy or tunnel may preserve its public Host or forward through local/internal loopback.
   if (forwarded && forwarded !== host) {
-    if (!localHosts.has(host) || forwarded !== new URL(publicOrigin).host) throw new Error('Untrusted authentication host');
+    const isInternalHost = localHosts.has(host) || /^(localhost|127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.0\.0\.0)(:\d+)?$/.test(host);
+    if (!isInternalHost || forwarded !== publicUrl.host) throw new Error('Untrusted authentication host');
   }
   const origin = allowed.get(forwarded || host);
   if (!origin || new URL(origin).pathname !== '/') throw new Error('Untrusted authentication host');
