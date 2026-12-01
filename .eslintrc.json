@@ -1,0 +1,11 @@
+{
+  "extends": [
+    "next/core-web-vitals"
+  ],
+  "ignorePatterns": [
+    "offline/**",
+    "out/**",
+    "studyai-static/**",
+    ".next*/**"
+  ]
+}

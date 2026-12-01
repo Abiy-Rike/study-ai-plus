@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Academic Navy: #123D63 (HSL: 208, 69%, 23%) */
+    --primary: 208 69% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Knowledge Teal: #147D83 (HSL: 184, 73%, 30%) */
+    --secondary: 184 73% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Cloud Background: #F5F8FC (HSL: 216, 57%, 98%) */
+    --background: 216 57% 98%;
+    /* Primary Text: #172B46 (HSL: 215, 50%, 18%) */
+    --foreground: 215 50% 18%;
+
+    /* Pure White Cards & Popovers */
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 18%;
+
+    /* Muted: #64748B (HSL: 215, 16%, 47%) */
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Achievement Gold: #E8B85A (HSL: 40, 76%, 63%) */
+    --accent: 40 76% 63%;
+    --accent-foreground: 215 50% 18%;
+
+    /* AI Indigo: #6B78A8 (HSL: 227, 26%, 54%) */
+    --ai-indigo: 227 26% 54%;
+
+    /* Semantic */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border: #E2E8F0 (HSL: 214, 32%, 91%) */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 184 73% 30%;
+
+    --radius: 0.625rem;
+
+    /* Chart Tokens */
+    --chart-1: 208 69% 23%; /* Academic Navy */
+    --chart-2: 184 73% 30%; /* Knowledge Teal */
+    --chart-3: 40 76% 63%;  /* Achievement Gold */
+    --chart-4: 227 26% 54%; /* AI Indigo */
+    --chart-5: 142 72% 29%; /* Success Green */
+
+    /* Sidebar - Academic Navy Theme */
+    --sidebar-background: 208 72% 16%;
+    --sidebar-foreground: 216 57% 98%;
+    --sidebar-primary: 184 73% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 208 60% 24%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 208 65% 12%;
+    --sidebar-ring: 184 73% 45%;
+  }
+
+  .dark {
+    --background: 215 45% 10%;
+    --foreground: 214 32% 95%;
+
+    --card: 215 42% 14%;
+    --card-foreground: 214 32% 95%;
+
+    --popover: 215 42% 13%;
+    --popover-foreground: 214 32% 95%;
+
+    --primary: 198 85% 48%;
+    --primary-foreground: 215 50% 10%;
+
+    --secondary: 184 65% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 35% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 40 76% 63%;
+    --accent-foreground: 215 50% 10%;
+
+    --ai-indigo: 227 45% 65%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 35% 22%;
+    --input: 215 35% 22%;
+    --ring: 198 85% 48%;
+
+    --chart-1: 198 85% 48%;
+    --chart-2: 184 65% 45%;
+    --chart-3: 40 76% 63%;
+    --chart-4: 227 45% 65%;
+    --chart-5: 142 65% 45%;
+
+    --sidebar-background: 215 50% 8%;
+    --sidebar-foreground: 214 32% 92%;
+    --sidebar-primary: 184 65% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 40% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 45% 12%;
+    --sidebar-ring: 184 65% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* 3D perspective utility */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

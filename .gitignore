@@ -1,0 +1,21 @@
+# Next.js build output
+.next
+out
+build
+
+# Dependencies
+node_modules
+
+# Firebase build artifacts
+.firebase
+functions/.next
+functions/node_modules
+hosting/_next
+.env
+.data/
+.env.*
+!.env.example
+client_secret*.json
+*credentials*.json
+
+.next-*/

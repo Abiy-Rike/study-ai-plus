@@ -1,0 +1,1 @@
+export const SUMMARY_INPUT_CHARACTERS = 30_000;
