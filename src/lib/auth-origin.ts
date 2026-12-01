@@ -1,16 +1,20 @@
 // Only these exact origins may participate in authentication.
 export function trustedOrigin(headers: Headers): string {
-  const publicOrigin = process.env.AUTH_PUBLIC_ORIGIN || 'https://bq8wt13n-9002.eun1.devtunnels.ms';
+  const publicOrigin = process.env.AUTH_PUBLIC_ORIGIN || 'http://localhost:9002';
+  const port = process.env.PORT || '9002';
+  const localHosts = new Set(['localhost:9002', '127.0.0.1:9002', `localhost:${port}`, `127.0.0.1:${port}`]);
   const allowed = new Map([
     ['localhost:9002', 'http://localhost:9002'],
     ['127.0.0.1:9002', 'http://127.0.0.1:9002'],
+    [`localhost:${port}`, `http://localhost:${port}`],
+    [`127.0.0.1:${port}`, `http://127.0.0.1:${port}`],
     [new URL(publicOrigin).host, publicOrigin],
   ]);
   const host = headers.get('host') || '';
   const forwarded = headers.get('x-forwarded-host');
-  // A tunnel may preserve its public Host or forward through local loopback.
+  // A reverse proxy or tunnel may preserve its public Host or forward through local loopback.
   if (forwarded && forwarded !== host) {
-    if (!['localhost:9002', '127.0.0.1:9002'].includes(host) || forwarded !== new URL(publicOrigin).host) throw new Error('Untrusted authentication host');
+    if (!localHosts.has(host) || forwarded !== new URL(publicOrigin).host) throw new Error('Untrusted authentication host');
   }
   const origin = allowed.get(forwarded || host);
   if (!origin || new URL(origin).pathname !== '/') throw new Error('Untrusted authentication host');
@@ -25,14 +29,16 @@ export function safeRedirect(url: string, baseUrl: string) {
   return new URL('/dashboard', baseUrl).href;
 }
 
-// VS Code rewrites same-tunnel Origin to the local forwarding target.
-// Accept that exact rewrite only behind the configured HTTPS tunnel.
+// Reverse proxies may rewrite same-origin requests to the local forwarding target.
+// Accept that exact rewrite only behind the configured HTTPS origin.
 export function validRequestOrigin(headers: Headers, origin: string): boolean {
   const sent = headers.get('origin');
   if (!sent || sent === origin) return true;
   const host = headers.get('host');
+  const port = process.env.PORT || '9002';
+  const localHosts = new Set(['localhost:9002', '127.0.0.1:9002', `localhost:${port}`, `127.0.0.1:${port}`]);
   return origin.startsWith('https://') &&
-    ['localhost:9002', '127.0.0.1:9002'].includes(host || '') &&
+    localHosts.has(host || '') &&
     headers.get('x-forwarded-host') === new URL(origin).host &&
     headers.get('x-forwarded-proto') === 'https' && sent === `http://${host}`;
 }

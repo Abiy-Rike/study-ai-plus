@@ -8,9 +8,9 @@ export const dynamic = 'force-dynamic';
 async function handle(req: NextRequest) {
   let origin: string;
   try { origin = trustedOrigin(req.headers); }
-  catch { return NextResponse.json({error: 'This application address is not configured for Google sign-in. Use the configured tunnel or localhost.'}, {status: 400}); }
+  catch { return NextResponse.json({error: 'This application address is not configured for Google sign-in. Set AUTH_PUBLIC_ORIGIN or use localhost.'}, {status: 400}); }
   if (req.method === 'POST' && !validRequestOrigin(req.headers, origin)) return NextResponse.json({error:'Invalid request origin'}, {status:403});
-  if (process.env.AUTH_URL || process.env.NEXTAUTH_URL) return NextResponse.json({error:'Remove AUTH_URL and NEXTAUTH_URL to enable separate local and tunnel callbacks.'}, {status:503});
+  if (process.env.AUTH_URL || process.env.NEXTAUTH_URL) return NextResponse.json({error:'Remove AUTH_URL and NEXTAUTH_URL to enable separate local and public origin callbacks.'}, {status:503});
   if (!process.env.AUTH_GOOGLE_ID || !process.env.AUTH_GOOGLE_SECRET || !process.env.AUTH_SECRET) {
     return NextResponse.json({error:'Google sign-in is not configured. Set the server OAuth environment variables and restart.'}, {status:503});
   }

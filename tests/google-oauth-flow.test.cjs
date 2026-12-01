@@ -9,6 +9,7 @@ test('mocked Google OAuth: PKCE/state/nonce, local+tunnel callbacks, session and
  process.env.AUTH_GOOGLE_SECRET=randomBytes(32).toString('base64url');
  process.env.AUTH_SECRET=randomBytes(48).toString('base64url');
  process.env.AUTH_DATA_DIR=mkdtempSync(path.join(tmpdir(),'studyai-oauth-test-'));
+ process.env.AUTH_PUBLIC_ORIGIN='https://app.example.test';
  delete process.env.AUTH_URL; delete process.env.NEXTAUTH_URL;
  const {GET,POST}=require('../src/app/api/auth/[...nextauth]/route.ts');
  const {authConfig}=require('../src/auth.ts');
@@ -34,7 +35,7 @@ test('mocked Google OAuth: PKCE/state/nonce, local+tunnel callbacks, session and
  };
  try {
  let identity;
- for(const origin of ['http://localhost:9002','https://bq8wt13n-9002.eun1.devtunnels.ms']) {
+ for(const origin of ['http://localhost:9002','https://app.example.test']) {
   const jar=new Map();
   async function request(route,body){
    const headers={host:new URL(origin).host,cookie:[...jar].map(([k,v])=>k+'='+v).join('; ')};

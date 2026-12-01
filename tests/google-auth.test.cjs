@@ -5,9 +5,13 @@ const {tmpdir} = require('node:os');
 const path = require('node:path');
 const {randomBytes} = require('node:crypto');
 const {trustedOrigin,safeRedirect,validRequestOrigin} = require('../src/lib/auth-origin.ts');
-const tunnel='https://bq8wt13n-9002.eun1.devtunnels.ms';
-test('trusted local and tunnel origins ignore spoofed protocol and reject unknown hosts',()=>{
+const tunnel='https://app.example.test';
+test('trusted local and configured origins ignore spoofed protocol and reject unknown hosts',()=>{
+  delete process.env.AUTH_PUBLIC_ORIGIN;
   assert.equal(trustedOrigin(new Headers({host:'localhost:9002'})),'http://localhost:9002');
+  assert.equal(trustedOrigin(new Headers({host:'127.0.0.1:9002'})),'http://127.0.0.1:9002');
+  assert.throws(()=>trustedOrigin(new Headers({host:new URL(tunnel).host})));
+  process.env.AUTH_PUBLIC_ORIGIN=tunnel;
   assert.equal(trustedOrigin(new Headers({host:new URL(tunnel).host,'x-forwarded-proto':'http'})),tunnel);
   assert.equal(trustedOrigin(new Headers({host:'localhost:9002','x-forwarded-host':new URL(tunnel).host})),tunnel);
   assert.throws(()=>trustedOrigin(new Headers({host:'evil.test'})));

@@ -15,7 +15,7 @@ export function GoogleButton() {
     setBusy(true); setError('');
     try {
       const response = await fetch('/api/auth/providers');
-      if (!response.ok) throw new Error('Google sign-in is unavailable. Check the server OAuth configuration and current tunnel URL.');
+      if (!response.ok) throw new Error('Google sign-in is unavailable. Check the server OAuth configuration and AUTH_PUBLIC_ORIGIN.');
       const requested = new URLSearchParams(window.location.search).get('callbackUrl') || '/dashboard';
       const target = new URL(requested, window.location.origin);
       await signIn('google', {redirectTo: target.origin === window.location.origin ? target.href : '/dashboard'});
